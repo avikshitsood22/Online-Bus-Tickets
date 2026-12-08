@@ -1,0 +1,6 @@
+{
+  "name": "BusGo – Smart Bus Booking Platform",
+  "description": "Book intercity buses, select seats on interactive layouts, manage trips, generate digital QR & PDF boarding passes, and run fleet operations with BusGo.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

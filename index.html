@@ -1,0 +1,1235 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BusGo – Smart Bus Booking Platform</title>
+    <meta
+      name="description"
+      content="Book intercity buses, select seats on interactive layouts, manage trips, generate digital QR & PDF boarding passes, and run fleet operations with BusGo."
+    />
+    <meta property="og:title" content="BusGo – Smart Bus Booking Platform" />
+    <meta
+      property="og:description"
+      content="Book intercity buses, select seats on interactive layouts, manage trips, and generate digital boarding passes with BusGo."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div id="app-shell">
+      <!-- Top Navigation Bar (Strict 3-Zone Contract) -->
+      <header class="site-header" id="site-header">
+        <div class="container header-inner">
+          <!-- Zone 1: Brand Wordmark -->
+          <a href="#home" class="brand-wordmark" data-nav="home" aria-label="BusGo Home">
+            <svg class="brand-icon" width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+              <rect x="2" y="4" width="24" height="17" rx="4.5" stroke="currentColor" stroke-width="2.2" />
+              <path d="M2 13H26" stroke="currentColor" stroke-width="2" />
+              <circle cx="8" cy="17.5" r="1.4" fill="currentColor" />
+              <circle cx="20" cy="17.5" r="1.4" fill="currentColor" />
+              <path d="M7 21V24M21 21V24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+              <path d="M9 4V8.5M19 4V8.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity="0.6" />
+            </svg>
+            <span>BusGo</span>
+          </a>
+
+          <!-- Zone 2: Primary Navigation Links -->
+          <nav class="primary-nav" id="primary-nav" aria-label="Primary Navigation">
+            <a href="#home" class="nav-link is-active" data-nav="home">Home</a>
+            <a href="#search" class="nav-link" data-nav="search">Search Buses</a>
+            <a href="#bookings" class="nav-link" data-nav="bookings">My Bookings</a>
+            <a href="#admin" class="nav-link" data-nav="admin">Admin</a>
+            <a href="#account" class="nav-link" data-nav="account">Account</a>
+          </nav>
+
+          <!-- Zone 3: Single Primary Action + Mobile Trigger -->
+          <div class="header-action-zone">
+            <button type="button" class="btn btn-primary btn-sm header-cta" id="header-auth-btn" data-nav="account">
+              Sign In
+            </button>
+            <button
+              type="button"
+              class="mobile-menu-btn"
+              id="mobile-menu-btn"
+              aria-label="Toggle navigation menu"
+              aria-expanded="false"
+              aria-controls="mobile-drawer"
+            >
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <line x1="3" y1="12" x2="21" y2="12"></line>
+                <line x1="3" y1="18" x2="21" y2="18"></line>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Mobile Navigation Drawer -->
+      <div class="mobile-drawer" id="mobile-drawer" hidden>
+        <div class="mobile-drawer-backdrop" id="mobile-drawer-backdrop"></div>
+        <div class="mobile-drawer-panel" role="dialog" aria-label="Mobile Navigation">
+          <div class="mobile-drawer-header">
+            <span class="drawer-title">Menu</span>
+            <button type="button" class="icon-btn" id="mobile-drawer-close" aria-label="Close menu">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+          </div>
+          <nav class="mobile-nav-list">
+            <a href="#home" class="mobile-nav-link" data-nav="home">Home</a>
+            <a href="#search" class="mobile-nav-link" data-nav="search">Search Buses</a>
+            <a href="#bookings" class="mobile-nav-link" data-nav="bookings">My Bookings</a>
+            <a href="#admin" class="mobile-nav-link" data-nav="admin">Admin Dashboard</a>
+            <a href="#account" class="mobile-nav-link" data-nav="account">Account &amp; Profile</a>
+          </nav>
+          <div class="mobile-drawer-footer">
+            <button type="button" class="btn btn-outline btn-full theme-toggle-trigger">
+              Switch Theme
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Application Views Container -->
+      <main id="main-content" tabindex="-1">
+        <!-- ===================== VIEW 1: HOME PAGE ===================== -->
+        <section id="view-home" class="app-view is-visible" aria-label="Home">
+          <!-- Hero Section -->
+          <div class="hero-section">
+            <div class="hero-media">
+              <img
+                src="/src/assets/images/hero_luxury_coach_1796743580660.jpg"
+                alt="Sleek navy blue luxury intercity coach traveling along a scenic coastal highway at sunrise"
+                referrerpolicy="no-referrer"
+                class="hero-bg-img"
+                onerror="this.style.display='none'"
+              />
+              <div class="hero-scrim" aria-hidden="true"></div>
+            </div>
+
+            <div class="container hero-content">
+              <div class="hero-top-utility">
+                <p class="hero-eyebrow">Intercity Coach Network · 45+ Major Corridors · Verified Operators</p>
+                <button
+                  type="button"
+                  class="hero-theme-btn theme-toggle-trigger"
+                  aria-label="Toggle light and dark theme"
+                  title="Switch Light / Dark Mode"
+                >
+                  <svg class="theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <circle cx="12" cy="12" r="4"></circle>
+                    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+                  </svg>
+                  <svg class="theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                  </svg>
+                  <span class="theme-toggle-label">Dark Mode</span>
+                </button>
+              </div>
+
+              <div class="hero-headline-wrap">
+                <h1 class="hero-title">Your Journey, Your Way</h1>
+                <p class="hero-subtitle">
+                  Compare verified intercity coaches, reserve exact seats on live deck maps, and board instantly with digital QR passes.
+                </p>
+              </div>
+
+              <!-- Glassmorphism Bus Search Form -->
+              <form class="hero-search-card" id="home-search-form" novalidate>
+                <div class="search-grid">
+                  <div class="search-field">
+                    <label for="home-from" class="field-label">From City</label>
+                    <div class="input-with-icon">
+                      <svg class="field-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="10" r="3"></circle>
+                        <path d="M12 21.7C17.3 17 20 13 20 10a8 8 0 1 0-16 0c0 3 2.7 7 8 11.7z"></path>
+                      </svg>
+                      <select id="home-from" name="from" class="field-input" required></select>
+                    </div>
+                  </div>
+
+                  <div class="swap-btn-col">
+                    <button type="button" class="swap-cities-btn" id="home-swap-btn" aria-label="Swap departure and destination cities" title="Swap cities">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M7 16V4M7 4L3 8M7 4l4 4M17 8v12m0 0l4-4m-4 4l-4-4"></path>
+                      </svg>
+                    </button>
+                  </div>
+
+                  <div class="search-field">
+                    <label for="home-to" class="field-label">To City</label>
+                    <div class="input-with-icon">
+                      <svg class="field-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                        <circle cx="12" cy="10" r="3"></circle>
+                      </svg>
+                      <select id="home-to" name="to" class="field-input" required></select>
+                    </div>
+                  </div>
+
+                  <div class="search-field">
+                    <label for="home-date" class="field-label">Journey Date</label>
+                    <div class="input-with-icon">
+                      <svg class="field-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                        <line x1="8" y1="2" x2="8" y2="6"></line>
+                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                      </svg>
+                      <input type="date" id="home-date" name="date" class="field-input" required />
+                    </div>
+                  </div>
+
+                  <div class="search-field">
+                    <label for="home-passengers" class="field-label">Passengers</label>
+                    <div class="input-with-icon">
+                      <svg class="field-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="9" cy="7" r="4"></circle>
+                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                      </svg>
+                      <select id="home-passengers" name="passengers" class="field-input">
+                        <option value="1">1 Passenger</option>
+                        <option value="2">2 Passengers</option>
+                        <option value="3">3 Passengers</option>
+                        <option value="4">4 Passengers</option>
+                        <option value="5">5 Passengers</option>
+                        <option value="6">6 Passengers</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="search-submit-col">
+                    <button type="submit" class="btn btn-primary btn-lg search-submit-btn">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                      </svg>
+                      <span>Search Buses</span>
+                    </button>
+                  </div>
+                </div>
+                <p class="form-error-inline" id="home-search-error" role="alert" hidden></p>
+              </form>
+
+              <!-- Recent Searches & Quick Shortcuts Bar -->
+              <div class="hero-quick-bar" id="hero-quick-bar"></div>
+            </div>
+          </div>
+
+          <!-- Key Trust Metrics Strip (Full-Width Row Below Hero) -->
+          <div class="metrics-strip">
+            <div class="container metrics-grid">
+              <div class="metric-item">
+                <span class="metric-value tabular-nums">98.4%</span>
+                <span class="metric-label">On-Time Departure Rate (2025–2026)</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-value tabular-nums">240+</span>
+                <span class="metric-label">Daily Verified Coach Departures</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-value tabular-nums">1.8M+</span>
+                <span class="metric-label">Digital Boarding Passes Issued</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-value tabular-nums">4.8 / 5</span>
+                <span class="metric-label">Average Verified Rider Rating</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Popular Routes Section -->
+          <section class="page-section" id="section-popular-routes">
+            <div class="container">
+              <div class="section-header">
+                <div>
+                  <h2 class="section-title">Popular Intercity Routes</h2>
+                  <p class="section-desc">
+                    Direct daily departures between major hubs with live seat maps and transparent fares.
+                  </p>
+                </div>
+                <button type="button" class="btn btn-outline btn-sm" id="view-all-buses-btn">
+                  Explore All Buses
+                </button>
+              </div>
+              <div class="routes-grid" id="popular-routes-grid"></div>
+            </div>
+          </section>
+
+          <!-- Why Choose BusGo (Asymmetric Bento Architecture) -->
+          <section class="page-section surface-tinted" id="section-why-busgo">
+            <div class="container">
+              <div class="section-header">
+                <div>
+                  <h2 class="section-title">Why Choose BusGo</h2>
+                  <p class="section-desc">
+                    Built for dependable intercity travel—from live deck selection to instant QR boarding and transparent cancellations.
+                  </p>
+                </div>
+              </div>
+
+              <div class="why-bento-grid">
+                <article class="why-card why-card-wide">
+                  <span class="editorial-num">01.</span>
+                  <h3 class="why-card-title">Live Deck &amp; Seat Selection</h3>
+                  <p class="why-card-text">
+                    Inspect exact seater and upper/lower sleeper decks before paying. Booked seats lock immediately per bus and travel date so there are never double bookings at boarding.
+                  </p>
+                  <p class="why-card-meta">Real-time seat map · Lower &amp; Upper Sleeper Decks · Zero hidden seat fees</p>
+                </article>
+
+                <article class="why-card">
+                  <span class="editorial-num">02.</span>
+                  <h3 class="why-card-title">Instant QR &amp; PDF Boarding Pass</h3>
+                  <p class="why-card-text">
+                    Every confirmed trip generates a verifiable PNR, scannable QR code, and downloadable PDF ticket ready for offline access.
+                  </p>
+                </article>
+
+                <article class="why-card">
+                  <span class="editorial-num">03.</span>
+                  <h3 class="why-card-title">Verified Coach Fleet &amp; Amenities</h3>
+                  <p class="why-card-text">
+                    Filter by AC climate control, sleeper berths, Wi-Fi, seat power outlets, bottled water, and verified rider ratings.
+                  </p>
+                </article>
+
+                <article class="why-card why-card-wide">
+                  <span class="editorial-num">04.</span>
+                  <h3 class="why-card-title">Flexible Trip Management</h3>
+                  <p class="why-card-text">
+                    Track upcoming journeys, inspect full trip history, re-download boarding passes anytime, or cancel eligible bookings in two clicks with immediate seat release.
+                  </p>
+                  <p class="why-card-meta">24/7 digital self-service · Transparent fare breakdown · Saved favourite corridors</p>
+                </article>
+              </div>
+            </div>
+          </section>
+
+          <!-- Featured Bus Operators -->
+          <section class="page-section" id="section-operators">
+            <div class="container">
+              <div class="section-header">
+                <div>
+                  <h2 class="section-title">Featured Bus Operators</h2>
+                  <p class="section-desc">
+                    Partner fleets audited for coach cleanliness, punctual dispatch, and onboard comfort.
+                  </p>
+                </div>
+              </div>
+              <div class="operators-grid" id="featured-operators-grid"></div>
+            </div>
+          </section>
+
+          <!-- Customer Reviews & Testimonials -->
+          <section class="page-section surface-tinted" id="section-testimonials">
+            <div class="container">
+              <div class="section-header">
+                <div>
+                  <h2 class="section-title">Verified Passenger Reviews</h2>
+                  <p class="section-desc">
+                    Real feedback from commuters and long-distance riders across our intercity corridors.
+                  </p>
+                </div>
+              </div>
+              <div class="testimonials-grid" id="testimonials-grid"></div>
+            </div>
+          </section>
+        </section>
+
+        <!-- ===================== VIEW 2: BUS SEARCH & RESULTS ===================== -->
+        <section id="view-search" class="app-view" aria-label="Search Buses">
+          <!-- Compact Sticky Search Bar -->
+          <div class="search-toolbar-band">
+            <div class="container">
+              <form class="compact-search-form" id="results-search-form" novalidate>
+                <div class="compact-field">
+                  <label for="res-from" class="compact-label">From</label>
+                  <select id="res-from" class="field-input field-input-sm"></select>
+                </div>
+                <button type="button" class="swap-cities-btn swap-sm" id="res-swap-btn" aria-label="Swap cities">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <path d="M7 16V4M7 4L3 8M7 4l4 4M17 8v12m0 0l4-4m-4 4l-4-4"></path>
+                  </svg>
+                </button>
+                <div class="compact-field">
+                  <label for="res-to" class="compact-label">To</label>
+                  <select id="res-to" class="field-input field-input-sm"></select>
+                </div>
+                <div class="compact-field">
+                  <label for="res-date" class="compact-label">Date</label>
+                  <input type="date" id="res-date" class="field-input field-input-sm" />
+                </div>
+                <div class="compact-field compact-field-pax">
+                  <label for="res-passengers" class="compact-label">Passengers</label>
+                  <select id="res-passengers" class="field-input field-input-sm">
+                    <option value="1">1 Pax</option>
+                    <option value="2">2 Pax</option>
+                    <option value="3">3 Pax</option>
+                    <option value="4">4 Pax</option>
+                    <option value="5">5 Pax</option>
+                    <option value="6">6 Pax</option>
+                  </select>
+                </div>
+                <button type="submit" class="btn btn-primary btn-sm">Update Search</button>
+              </form>
+            </div>
+          </div>
+
+          <div class="container search-layout">
+            <!-- Filters Sidebar -->
+            <aside class="filters-sidebar" id="filters-sidebar" aria-label="Bus Filters">
+              <div class="filters-header">
+                <h2 class="filters-title">Filter Buses</h2>
+                <button type="button" class="text-link-btn" id="reset-filters-btn">Reset All</button>
+              </div>
+
+              <div class="filter-group">
+                <h3 class="filter-group-title">Climate Control</h3>
+                <div class="segmented-control" role="group" aria-label="Climate filter">
+                  <button type="button" class="seg-btn is-active" data-filter-ac="all">All</button>
+                  <button type="button" class="seg-btn" data-filter-ac="AC">AC</button>
+                  <button type="button" class="seg-btn" data-filter-ac="Non-AC">Non-AC</button>
+                </div>
+              </div>
+
+              <div class="filter-group">
+                <h3 class="filter-group-title">Seat Configuration</h3>
+                <div class="segmented-control" role="group" aria-label="Coach class filter">
+                  <button type="button" class="seg-btn is-active" data-filter-class="all">All</button>
+                  <button type="button" class="seg-btn" data-filter-class="Sleeper">Sleeper</button>
+                  <button type="button" class="seg-btn" data-filter-class="Seater">Seater</button>
+                </div>
+              </div>
+
+              <div class="filter-group">
+                <div class="filter-label-row">
+                  <h3 class="filter-group-title">Max Ticket Price</h3>
+                  <span class="filter-value tabular-nums" id="price-range-display">$150</span>
+                </div>
+                <input type="range" id="filter-max-price" min="20" max="150" step="5" value="150" class="range-slider" />
+                <div class="range-bounds tabular-nums">
+                  <span>$20</span>
+                  <span>$150</span>
+                </div>
+              </div>
+
+              <div class="filter-group">
+                <h3 class="filter-group-title">Departure Window</h3>
+                <div class="checkbox-list">
+                  <label class="check-item">
+                    <input type="checkbox" class="filter-dep-cb" value="morning" />
+                    <span>Morning (05:00 – 12:00)</span>
+                  </label>
+                  <label class="check-item">
+                    <input type="checkbox" class="filter-dep-cb" value="afternoon" />
+                    <span>Afternoon (12:00 – 17:00)</span>
+                  </label>
+                  <label class="check-item">
+                    <input type="checkbox" class="filter-dep-cb" value="evening" />
+                    <span>Evening (17:00 – 21:00)</span>
+                  </label>
+                  <label class="check-item">
+                    <input type="checkbox" class="filter-dep-cb" value="night" />
+                    <span>Night (21:00 – 05:00)</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="filter-group">
+                <h3 class="filter-group-title">Minimum Rating</h3>
+                <div class="segmented-control" role="group" aria-label="Minimum rating filter">
+                  <button type="button" class="seg-btn is-active" data-filter-rating="0">Any</button>
+                  <button type="button" class="seg-btn" data-filter-rating="4">4.0+</button>
+                  <button type="button" class="seg-btn" data-filter-rating="4.5">4.5+</button>
+                </div>
+              </div>
+
+              <div class="filter-group">
+                <h3 class="filter-group-title">Operator</h3>
+                <select id="filter-operator" class="field-input field-input-sm">
+                  <option value="all">All Operators</option>
+                </select>
+              </div>
+            </aside>
+
+            <!-- Results Column -->
+            <div class="results-main">
+              <div class="results-top-bar">
+                <div>
+                  <h1 class="results-heading" id="results-route-title">Available Buses</h1>
+                  <p class="results-meta" id="results-meta-line"></p>
+                </div>
+                <div class="results-controls">
+                  <button type="button" class="btn btn-outline btn-sm" id="fav-current-route-btn">
+                    Save Route
+                  </button>
+                  <label class="sort-wrap">
+                    <span class="sr-only">Sort buses by</span>
+                    <select id="sort-buses-select" class="field-input field-input-sm">
+                      <option value="price-asc">Price: Low to High</option>
+                      <option value="price-desc">Price: High to Low</option>
+                      <option value="duration-asc">Duration: Shortest</option>
+                      <option value="departure-asc">Departure: Earliest</option>
+                      <option value="rating-desc">Rating: Highest</option>
+                    </select>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Loading Skeleton -->
+              <div id="search-loading-skeleton" class="bus-list" hidden>
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+              </div>
+
+              <!-- Bus Results List -->
+              <div id="bus-results-list" class="bus-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================== VIEW 3: BOOKING FLOW (SEATS -> PASSENGERS -> SUMMARY -> PAYMENT -> TICKET) ===================== -->
+        <section id="view-booking" class="app-view" aria-label="Booking Flow">
+          <div class="booking-stepper-bar">
+            <div class="container">
+              <ol class="booking-stepper" id="booking-stepper">
+                <li class="step-item is-active" data-step="1">
+                  <span class="step-num tabular-nums">1</span>
+                  <span class="step-label">Select Seats</span>
+                </li>
+                <li class="step-item" data-step="2">
+                  <span class="step-num tabular-nums">2</span>
+                  <span class="step-label">Passenger Details</span>
+                </li>
+                <li class="step-item" data-step="3">
+                  <span class="step-num tabular-nums">3</span>
+                  <span class="step-label">Booking Summary</span>
+                </li>
+                <li class="step-item" data-step="4">
+                  <span class="step-num tabular-nums">4</span>
+                  <span class="step-label">Payment</span>
+                </li>
+                <li class="step-item" data-step="5">
+                  <span class="step-num tabular-nums">5</span>
+                  <span class="step-label">Digital Ticket</span>
+                </li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="container booking-workspace">
+            <!-- Step 1: Seat Selection -->
+            <div id="booking-step-1" class="booking-step-panel is-active">
+              <div class="step-top-nav">
+                <button type="button" class="text-link-btn" id="back-to-results-btn">
+                  &larr; Back to Search Results
+                </button>
+                <span class="step-context-meta" id="seat-step-bus-meta"></span>
+              </div>
+
+              <div class="seat-selection-grid">
+                <div class="seat-map-panel">
+                  <div class="seat-panel-header">
+                    <div>
+                      <h2 class="panel-heading">Choose Your Seats</h2>
+                      <p class="panel-subtext" id="seat-selection-hint">
+                        Click available green seats to select or deselect. Up to 6 seats per booking.
+                      </p>
+                    </div>
+                    <div class="deck-tabs" id="sleeper-deck-tabs" hidden>
+                      <button type="button" class="seg-btn is-active" data-deck="lower">Lower Deck</button>
+                      <button type="button" class="seg-btn" data-deck="upper">Upper Deck</button>
+                    </div>
+                  </div>
+
+                  <!-- Seat Legend -->
+                  <div class="seat-legend" aria-label="Seat status legend">
+                    <div class="legend-item">
+                      <span class="seat-swatch swatch-available" aria-hidden="true"></span>
+                      <span>Available</span>
+                    </div>
+                    <div class="legend-item">
+                      <span class="seat-swatch swatch-selected" aria-hidden="true"></span>
+                      <span>Selected</span>
+                    </div>
+                    <div class="legend-item">
+                      <span class="seat-swatch swatch-booked" aria-hidden="true"></span>
+                      <span>Booked</span>
+                    </div>
+                  </div>
+
+                  <!-- Interactive Coach Frame -->
+                  <div class="coach-chassis">
+                    <div class="coach-front-bar">
+                      <span class="coach-door-label">Front Entry</span>
+                      <div class="driver-wheel" title="Driver Cabin" aria-label="Driver Cabin">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                          <circle cx="12" cy="12" r="9"></circle>
+                          <circle cx="12" cy="12" r="2.2"></circle>
+                          <path d="M12 14.2V21M3.5 9.5L9.9 11.4M20.5 9.5L14.1 11.4"></path>
+                        </svg>
+                        <span>Driver</span>
+                      </div>
+                    </div>
+                    <div class="seat-grid-container" id="seat-grid-container" role="group" aria-label="Bus seat map"></div>
+                    <div class="coach-rear-bar">
+                      <span>Rear of Coach</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Right Fare & Selection Summary -->
+                <aside class="booking-aside-card">
+                  <h3 class="aside-title">Selection Summary</h3>
+                  <div class="aside-trip-info" id="seat-aside-trip"></div>
+                  <div class="hairline-divider"></div>
+                  <div class="aside-row">
+                    <span>Selected Seats</span>
+                    <strong class="tabular-nums" id="seat-selected-list">None</strong>
+                  </div>
+                  <div class="aside-row">
+                    <span>Seat Count</span>
+                    <strong class="tabular-nums" id="seat-selected-count">0</strong>
+                  </div>
+                  <div class="aside-row">
+                    <span>Base Fare</span>
+                    <strong class="tabular-nums" id="seat-base-fare">$0.00</strong>
+                  </div>
+                  <div class="aside-row">
+                    <span>Taxes &amp; Service Fee</span>
+                    <strong class="tabular-nums" id="seat-tax-fee">$0.00</strong>
+                  </div>
+                  <div class="hairline-divider"></div>
+                  <div class="aside-row aside-total">
+                    <span>Estimated Total</span>
+                    <strong class="tabular-nums" id="seat-total-fare">$0.00</strong>
+                  </div>
+                  <button type="button" class="btn btn-primary btn-full" id="proceed-to-passengers-btn" disabled>
+                    Continue to Passenger Details
+                  </button>
+                </aside>
+              </div>
+            </div>
+
+            <!-- Step 2: Passenger Details Form -->
+            <div id="booking-step-2" class="booking-step-panel">
+              <div class="step-top-nav">
+                <button type="button" class="text-link-btn" id="back-to-seats-btn">
+                  &larr; Modify Seat Selection
+                </button>
+              </div>
+
+              <div class="booking-two-col">
+                <form id="passenger-details-form" class="form-panel" novalidate>
+                  <div class="form-panel-header">
+                    <h2 class="panel-heading">Passenger Details</h2>
+                    <p class="panel-subtext">Enter accurate traveler details for each reserved seat.</p>
+                  </div>
+
+                  <div id="passenger-forms-container" class="passenger-cards-stack"></div>
+
+                  <div class="hairline-divider"></div>
+
+                  <h3 class="subsection-title">Contact &amp; Boarding Preferences</h3>
+                  <div class="form-grid-2">
+                    <div class="form-group">
+                      <label for="contact-email" class="field-label">Email Address *</label>
+                      <input type="email" id="contact-email" class="field-input" placeholder="traveler@example.com" required />
+                      <span class="field-error" id="err-contact-email"></span>
+                    </div>
+                    <div class="form-group">
+                      <label for="contact-phone" class="field-label">Mobile Number *</label>
+                      <input type="tel" id="contact-phone" class="field-input" placeholder="+1 555 234 5678" required />
+                      <span class="field-error" id="err-contact-phone"></span>
+                    </div>
+                    <div class="form-group">
+                      <label for="boarding-point" class="field-label">Boarding Terminal</label>
+                      <select id="boarding-point" class="field-input"></select>
+                    </div>
+                    <div class="form-group">
+                      <label for="dropoff-point" class="field-label">Drop-off Terminal</label>
+                      <select id="dropoff-point" class="field-input"></select>
+                    </div>
+                  </div>
+
+                  <div class="form-actions-row">
+                    <button type="submit" class="btn btn-primary btn-lg">
+                      Review Booking Summary
+                    </button>
+                  </div>
+                </form>
+
+                <aside class="booking-aside-card" id="passenger-aside-summary"></aside>
+              </div>
+            </div>
+
+            <!-- Step 3: Booking Summary -->
+            <div id="booking-step-3" class="booking-step-panel">
+              <div class="step-top-nav">
+                <button type="button" class="text-link-btn" id="back-to-passengers-btn">
+                  &larr; Edit Passenger Details
+                </button>
+              </div>
+
+              <div class="booking-two-col">
+                <div class="summary-main-panel" id="booking-summary-details"></div>
+
+                <aside class="booking-aside-card">
+                  <h3 class="aside-title">Fare Breakdown</h3>
+                  <div id="summary-fare-breakdown"></div>
+
+                  <div class="promo-row">
+                    <input type="text" id="promo-code-input" class="field-input field-input-sm" placeholder="Promo code (try BUSGO10)" />
+                    <button type="button" class="btn btn-outline btn-sm" id="apply-promo-btn">Apply</button>
+                  </div>
+                  <p class="promo-hint" id="promo-status-msg"></p>
+
+                  <button type="button" class="btn btn-primary btn-full btn-lg" id="confirm-booking-btn">
+                    Confirm Booking &amp; Pay
+                  </button>
+                </aside>
+              </div>
+            </div>
+
+            <!-- Step 4: Demo Payment Interface -->
+            <div id="booking-step-4" class="booking-step-panel">
+              <div class="step-top-nav">
+                <button type="button" class="text-link-btn" id="back-to-summary-btn">
+                  &larr; Back to Booking Summary
+                </button>
+              </div>
+
+              <div class="demo-notice-bar" role="note">
+                <strong>Demo Payment Sandbox:</strong> This is a simulated checkout for demonstration purposes. Do not enter real card numbers or bank credentials—no actual charge occurs.
+              </div>
+
+              <div class="booking-two-col" id="payment-interface-body">
+                <div class="payment-main-panel">
+                  <h2 class="panel-heading">Select Demo Payment Method</h2>
+
+                  <div class="payment-method-tabs" role="tablist" aria-label="Payment Methods">
+                    <button type="button" class="pay-tab is-active" data-pay-method="upi" role="tab" aria-selected="true">UPI</button>
+                    <button type="button" class="pay-tab" data-pay-method="card" role="tab" aria-selected="false">Debit / Credit Card</button>
+                    <button type="button" class="pay-tab" data-pay-method="netbanking" role="tab" aria-selected="false">Net Banking</button>
+                    <button type="button" class="pay-tab" data-pay-method="cash" role="tab" aria-selected="false">Cash on Booking</button>
+                  </div>
+
+                  <!-- Method Panels -->
+                  <div class="pay-panel is-active" id="pay-panel-upi">
+                    <div class="form-group">
+                      <label for="demo-upi-id" class="field-label">Demo UPI ID</label>
+                      <input type="text" id="demo-upi-id" class="field-input" value="traveler@busgodemo" />
+                      <span class="field-help">Simulated UPI handle for instant confirmation testing.</span>
+                    </div>
+                  </div>
+
+                  <div class="pay-panel" id="pay-panel-card">
+                    <div class="form-grid-2">
+                      <div class="form-group form-span-2">
+                        <label for="demo-card-name" class="field-label">Cardholder Name (Demo)</label>
+                        <input type="text" id="demo-card-name" class="field-input" value="Alex Morgan" />
+                      </div>
+                      <div class="form-group form-span-2">
+                        <label for="demo-card-num" class="field-label">Test Card Reference (Not Charged)</label>
+                        <input type="text" id="demo-card-num" class="field-input tabular-nums" value="TEST-4242-0000-4242" readonly />
+                      </div>
+                      <div class="form-group">
+                        <label for="demo-card-exp" class="field-label">Test Expiry</label>
+                        <input type="text" id="demo-card-exp" class="field-input tabular-nums" value="12 / 29" readonly />
+                      </div>
+                      <div class="form-group">
+                        <label for="demo-card-cvv" class="field-label">Test Security Code</label>
+                        <input type="text" id="demo-card-cvv" class="field-input tabular-nums" value="000" readonly />
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="pay-panel" id="pay-panel-netbanking">
+                    <div class="form-group">
+                      <label for="demo-bank-select" class="field-label">Select Simulated Bank</label>
+                      <select id="demo-bank-select" class="field-input">
+                        <option value="First Pacific National (Demo)">First Pacific National (Demo)</option>
+                        <option value="Atlantic Commerce Bank (Demo)">Atlantic Commerce Bank (Demo)</option>
+                        <option value="Metro Union Trust (Demo)">Metro Union Trust (Demo)</option>
+                        <option value="Harbor Federal Banking (Demo)">Harbor Federal Banking (Demo)</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="pay-panel" id="pay-panel-cash">
+                    <p class="cash-demo-copy">
+                      Reserve your selected seats now and settle the fare directly at the BusGo boarding counter at least 20 minutes before scheduled departure.
+                    </p>
+                  </div>
+
+                  <div class="payment-action-bar">
+                    <button type="button" class="btn btn-primary btn-lg" id="simulate-pay-success-btn">
+                      Complete Demo Payment
+                    </button>
+                    <button type="button" class="btn btn-outline" id="simulate-pay-fail-btn">
+                      Simulate Failed Payment
+                    </button>
+                  </div>
+                </div>
+
+                <aside class="booking-aside-card" id="payment-order-summary"></aside>
+              </div>
+
+              <!-- Payment Processing State -->
+              <div id="payment-processing-state" class="payment-status-box" hidden>
+                <div class="spinner-ring" aria-hidden="true"></div>
+                <h2 class="status-box-title">Verifying Demo Payment</h2>
+                <p class="status-box-desc">Locking seats and issuing your digital PNR boarding pass...</p>
+              </div>
+
+              <!-- Payment Failure State -->
+              <div id="payment-failure-state" class="payment-status-box is-error" hidden>
+                <div class="status-icon-circle status-icon-error" aria-hidden="true">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                  </svg>
+                </div>
+                <h2 class="status-box-title">Simulated Payment Declined</h2>
+                <p class="status-box-desc" id="payment-failure-reason">
+                  The simulated gateway declined authorization. Your seats remain temporarily held—retry or choose another demo method.
+                </p>
+                <div class="status-box-actions">
+                  <button type="button" class="btn btn-primary" id="retry-payment-btn">Try Again</button>
+                  <button type="button" class="btn btn-outline" id="change-payment-method-btn">Change Method</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 5: Digital Ticket View -->
+            <div id="booking-step-5" class="booking-step-panel">
+              <div class="ticket-success-banner" id="ticket-success-banner">
+                <div>
+                  <h2 class="ticket-banner-title">Booking Confirmed</h2>
+                  <p class="ticket-banner-sub">Your digital boarding pass is ready below and saved under My Bookings.</p>
+                </div>
+                <div class="ticket-banner-actions">
+                  <button type="button" class="btn btn-outline btn-sm" data-nav="bookings">Go to My Bookings</button>
+                  <button type="button" class="btn btn-primary btn-sm" data-nav="home">Book Another Trip</button>
+                </div>
+              </div>
+
+              <div id="active-digital-ticket-mount"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================== VIEW 4: MY BOOKINGS DASHBOARD ===================== -->
+        <section id="view-bookings" class="app-view" aria-label="My Bookings">
+          <div class="container page-container">
+            <div class="view-header-row">
+              <div>
+                <h1 class="view-title">My Bookings</h1>
+                <p class="view-subtitle">Manage upcoming trips, download PDF boarding passes, or review past journeys.</p>
+              </div>
+              <div class="view-header-actions">
+                <button type="button" class="btn btn-outline btn-sm theme-toggle-trigger">Toggle Theme</button>
+                <button type="button" class="btn btn-primary btn-sm" data-nav="search">Book New Trip</button>
+              </div>
+            </div>
+
+            <div class="bookings-toolbar">
+              <div class="segmented-control" role="tablist" aria-label="Filter bookings by status">
+                <button type="button" class="seg-btn is-active" data-booking-tab="upcoming">Upcoming</button>
+                <button type="button" class="seg-btn" data-booking-tab="completed">Completed</button>
+                <button type="button" class="seg-btn" data-booking-tab="cancelled">Cancelled</button>
+                <button type="button" class="seg-btn" data-booking-tab="all">All History</button>
+              </div>
+              <div class="search-input-wrap">
+                <input type="search" id="bookings-search-input" class="field-input field-input-sm" placeholder="Search by PNR, route, or operator..." />
+              </div>
+            </div>
+
+            <div id="bookings-list-container" class="bookings-list"></div>
+          </div>
+        </section>
+
+        <!-- ===================== VIEW 5: ADMIN DASHBOARD ===================== -->
+        <section id="view-admin" class="app-view" aria-label="Admin Dashboard">
+          <div class="admin-shell">
+            <aside class="admin-sidebar" aria-label="Admin Navigation">
+              <div class="admin-sidebar-header">
+                <h2 class="admin-sidebar-title">Fleet Operations</h2>
+                <p class="admin-sidebar-sub">Demo Admin Console</p>
+              </div>
+              <nav class="admin-nav">
+                <button type="button" class="admin-nav-btn is-active" data-admin-tab="overview">Overview &amp; Analytics</button>
+                <button type="button" class="admin-nav-btn" data-admin-tab="buses">Manage Buses</button>
+                <button type="button" class="admin-nav-btn" data-admin-tab="routes">Manage Routes</button>
+                <button type="button" class="admin-nav-btn" data-admin-tab="seats">Seat Availability</button>
+                <button type="button" class="admin-nav-btn" data-admin-tab="bookings">All Bookings</button>
+              </nav>
+              <div class="admin-sidebar-footer">
+                <button type="button" class="btn btn-outline btn-sm btn-full theme-toggle-trigger">Switch Theme</button>
+              </div>
+            </aside>
+
+            <div class="admin-workspace">
+              <div class="admin-top-bar">
+                <div>
+                  <p class="breadcrumb-line" id="admin-breadcrumb">Admin / Overview &amp; Analytics</p>
+                  <h1 class="admin-heading" id="admin-panel-heading">Operations Overview</h1>
+                </div>
+                <div class="admin-top-actions">
+                  <button type="button" class="btn btn-primary btn-sm" id="admin-quick-add-bus-btn">+ Add New Bus</button>
+                </div>
+              </div>
+
+              <!-- KPI Row -->
+              <div class="kpi-grid" id="admin-kpi-grid"></div>
+
+              <!-- Admin Sub-Panels -->
+              <div class="admin-tab-panel is-active" id="admin-panel-overview">
+                <div class="charts-grid">
+                  <div class="chart-card">
+                    <div class="chart-header">
+                      <h3 class="chart-title">Demo Revenue by Top Corridors</h3>
+                      <span class="chart-meta">USD · Confirmed &amp; Completed</span>
+                    </div>
+                    <div class="chart-body" id="chart-revenue-routes"></div>
+                  </div>
+                  <div class="chart-card">
+                    <div class="chart-header">
+                      <h3 class="chart-title">Booking Status &amp; Fleet Mix</h3>
+                      <span class="chart-meta">Live localStorage metrics</span>
+                    </div>
+                    <div class="chart-body" id="chart-fleet-status"></div>
+                  </div>
+                </div>
+
+                <div class="table-card">
+                  <div class="table-card-header">
+                    <h3 class="chart-title">Recent Bookings Activity</h3>
+                    <button type="button" class="text-link-btn" id="admin-view-all-bookings-link">View All Bookings &rarr;</button>
+                  </div>
+                  <div class="table-scroll" id="admin-recent-bookings-table"></div>
+                </div>
+              </div>
+
+              <div class="admin-tab-panel" id="admin-panel-buses">
+                <div class="table-card">
+                  <div class="table-card-header">
+                    <h3 class="chart-title">Fleet Inventory</h3>
+                    <input type="search" id="admin-bus-search" class="field-input field-input-sm table-search-input" placeholder="Search buses or routes..." />
+                  </div>
+                  <div class="table-scroll" id="admin-buses-table"></div>
+                </div>
+              </div>
+
+              <div class="admin-tab-panel" id="admin-panel-routes">
+                <div class="admin-routes-grid">
+                  <div class="table-card">
+                    <div class="table-card-header">
+                      <h3 class="chart-title">Active Corridors</h3>
+                    </div>
+                    <div class="table-scroll" id="admin-routes-table"></div>
+                  </div>
+
+                  <form class="admin-side-form" id="admin-add-route-form" novalidate>
+                    <h3 class="chart-title">Add New Route</h3>
+                    <div class="form-group">
+                      <label for="route-from-input" class="field-label">Origin City *</label>
+                      <input type="text" id="route-from-input" class="field-input field-input-sm" placeholder="e.g. Phoenix" required />
+                    </div>
+                    <div class="form-group">
+                      <label for="route-to-input" class="field-label">Destination City *</label>
+                      <input type="text" id="route-to-input" class="field-input field-input-sm" placeholder="e.g. Las Vegas" required />
+                    </div>
+                    <div class="form-grid-2">
+                      <div class="form-group">
+                        <label for="route-dist-input" class="field-label">Distance (mi)</label>
+                        <input type="number" id="route-dist-input" class="field-input field-input-sm" value="295" min="20" required />
+                      </div>
+                      <div class="form-group">
+                        <label for="route-fare-input" class="field-label">Starting Fare ($)</label>
+                        <input type="number" id="route-fare-input" class="field-input field-input-sm" value="39" min="10" required />
+                      </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-sm btn-full">Save Route</button>
+                  </form>
+                </div>
+              </div>
+
+              <div class="admin-tab-panel" id="admin-panel-seats">
+                <div class="table-card seat-admin-panel">
+                  <div class="seat-admin-controls">
+                    <div class="form-group">
+                      <label for="admin-seat-bus-select" class="field-label">Select Bus</label>
+                      <select id="admin-seat-bus-select" class="field-input field-input-sm"></select>
+                    </div>
+                    <div class="form-group">
+                      <label for="admin-seat-date-input" class="field-label">Journey Date</label>
+                      <input type="date" id="admin-seat-date-input" class="field-input field-input-sm" />
+                    </div>
+                    <div class="seat-admin-btns">
+                      <button type="button" class="btn btn-outline btn-sm" id="admin-reset-seats-btn">Reset All to Available</button>
+                    </div>
+                  </div>
+                  <p class="panel-subtext" id="admin-seat-summary-line">Click any seat below to toggle Available / Booked status.</p>
+                  <div class="admin-seat-matrix" id="admin-seat-matrix"></div>
+                </div>
+              </div>
+
+              <div class="admin-tab-panel" id="admin-panel-bookings">
+                <div class="table-card">
+                  <div class="table-card-header">
+                    <h3 class="chart-title">All Customer Bookings</h3>
+                    <div class="table-filters-row">
+                      <select id="admin-booking-status-filter" class="field-input field-input-sm">
+                        <option value="all">All Statuses</option>
+                        <option value="Confirmed">Confirmed</option>
+                        <option value="Completed">Completed</option>
+                        <option value="Cancelled">Cancelled</option>
+                      </select>
+                      <input type="search" id="admin-booking-search" class="field-input field-input-sm table-search-input" placeholder="Search PNR or passenger..." />
+                    </div>
+                  </div>
+                  <div class="table-scroll" id="admin-all-bookings-table"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================== VIEW 6: USER ACCOUNT, AUTH & PREFERENCES ===================== -->
+        <section id="view-account" class="app-view" aria-label="Account and Preferences">
+          <div class="container page-container">
+            <div class="view-header-row">
+              <div>
+                <h1 class="view-title">Account &amp; Preferences</h1>
+                <p class="view-subtitle">Sign in to save passenger details, favourite corridors, and recent searches locally.</p>
+              </div>
+              <div class="view-header-actions">
+                <button type="button" class="btn btn-outline btn-sm theme-toggle-trigger">Switch Theme</button>
+              </div>
+            </div>
+
+            <!-- Signed-Out Auth Panel -->
+            <div id="account-auth-panel" class="auth-layout">
+              <div class="auth-card">
+                <div class="segmented-control auth-mode-tabs" role="tablist">
+                  <button type="button" class="seg-btn is-active" data-auth-mode="login">Sign In</button>
+                  <button type="button" class="seg-btn" data-auth-mode="register">Create Account</button>
+                </div>
+
+                <!-- Login Form -->
+                <form id="login-form" class="auth-form is-active" novalidate>
+                  <h2 class="panel-heading">Welcome Back</h2>
+                  <div class="form-group">
+                    <label for="login-email" class="field-label">Email Address</label>
+                    <input type="email" id="login-email" class="field-input" placeholder="alex.morgan@example.com" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="login-password" class="field-label">Password</label>
+                    <input type="password" id="login-password" class="field-input" placeholder="Enter your password" required />
+                  </div>
+                  <p class="form-error-inline" id="login-error" hidden></p>
+                  <button type="submit" class="btn btn-primary btn-full">Sign In</button>
+                  <button type="button" class="btn btn-outline btn-full" id="demo-quick-login-btn">
+                    Use Demo Traveler Account
+                  </button>
+                </form>
+
+                <!-- Register Form -->
+                <form id="register-form" class="auth-form" novalidate>
+                  <h2 class="panel-heading">Create BusGo Account</h2>
+                  <div class="form-group">
+                    <label for="reg-name" class="field-label">Full Name *</label>
+                    <input type="text" id="reg-name" class="field-input" placeholder="Jordan Taylor" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="reg-email" class="field-label">Email Address *</label>
+                    <input type="email" id="reg-email" class="field-input" placeholder="jordan@example.com" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="reg-phone" class="field-label">Mobile Number *</label>
+                    <input type="tel" id="reg-phone" class="field-input" placeholder="+1 555 019 2834" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="reg-password" class="field-label">Password (min 6 chars) *</label>
+                    <input type="password" id="reg-password" class="field-input" placeholder="Create a password" required />
+                  </div>
+                  <p class="form-error-inline" id="register-error" hidden></p>
+                  <button type="submit" class="btn btn-primary btn-full">Create Account</button>
+                </form>
+              </div>
+
+              <div class="auth-info-panel">
+                <h3 class="subsection-title">Saved Locally on This Device</h3>
+                <p class="why-card-text">
+                  Your demo profile, saved passenger contact details, favourite corridors, search history, and theme preferences persist automatically in browser storage.
+                </p>
+                <div class="hairline-divider"></div>
+                <div id="guest-saved-prefs"></div>
+              </div>
+            </div>
+
+            <!-- Signed-In Profile Panel -->
+            <div id="account-profile-panel" class="profile-layout" hidden>
+              <form id="profile-edit-form" class="form-panel" novalidate>
+                <div class="profile-top-row">
+                  <div class="profile-avatar" id="profile-avatar-initials">AM</div>
+                  <div>
+                    <h2 class="panel-heading" id="profile-display-name">Alex Morgan</h2>
+                    <p class="panel-subtext" id="profile-display-email">alex.morgan@example.com</p>
+                  </div>
+                  <button type="button" class="btn btn-outline btn-sm" id="logout-btn">Sign Out</button>
+                </div>
+
+                <div class="hairline-divider"></div>
+
+                <div class="form-grid-2">
+                  <div class="form-group">
+                    <label for="prof-name" class="field-label">Full Name</label>
+                    <input type="text" id="prof-name" class="field-input" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="prof-phone" class="field-label">Mobile Number</label>
+                    <input type="tel" id="prof-phone" class="field-input" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="prof-city" class="field-label">Home Departure City</label>
+                    <select id="prof-city" class="field-input"></select>
+                  </div>
+                  <div class="form-group">
+                    <label for="prof-pref" class="field-label">Preferred Coach Class</label>
+                    <select id="prof-pref" class="field-input">
+                      <option value="AC Sleeper">AC Sleeper</option>
+                      <option value="AC Seater">AC Seater</option>
+                      <option value="Non-AC Seater">Non-AC Seater</option>
+                    </select>
+                  </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Save Profile Changes</button>
+              </form>
+
+              <div class="account-lists-col">
+                <div class="info-card">
+                  <div class="info-card-header">
+                    <h3 class="subsection-title">Favourite Routes</h3>
+                  </div>
+                  <div id="account-favourites-list"></div>
+                </div>
+
+                <div class="info-card">
+                  <div class="info-card-header">
+                    <h3 class="subsection-title">Recent Search History</h3>
+                    <button type="button" class="text-link-btn" id="clear-history-btn">Clear</button>
+                  </div>
+                  <div id="account-history-list"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Footer -->
+      <footer class="site-footer">
+        <div class="container footer-grid">
+          <div class="footer-brand-col">
+            <a href="#home" class="brand-wordmark" data-nav="home">
+              <svg class="brand-icon" width="24" height="24" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                <rect x="2" y="4" width="24" height="17" rx="4.5" stroke="currentColor" stroke-width="2.2" />
+                <path d="M2 13H26" stroke="currentColor" stroke-width="2" />
+                <circle cx="8" cy="17.5" r="1.4" fill="currentColor" />
+                <circle cx="20" cy="17.5" r="1.4" fill="currentColor" />
+                <path d="M7 21V24M21 21V24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+              </svg>
+              <span>BusGo</span>
+            </a>
+            <p class="footer-copy">
+              Smart intercity bus ticket booking platform with live deck maps, instant QR boarding passes, and transparent fares.
+            </p>
+            <div class="footer-theme-row">
+              <button type="button" class="btn btn-outline btn-sm theme-toggle-trigger">
+                Switch Light / Dark Mode
+              </button>
+            </div>
+          </div>
+
+          <div class="footer-links-col">
+            <h3 class="footer-heading">Platform</h3>
+            <ul class="footer-list">
+              <li><a href="#home" data-nav="home">Home</a></li>
+              <li><a href="#search" data-nav="search">Search Buses</a></li>
+              <li><a href="#bookings" data-nav="bookings">My Bookings</a></li>
+              <li><a href="#admin" data-nav="admin">Admin Dashboard</a></li>
+              <li><a href="#account" data-nav="account">Account &amp; Profile</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-links-col">
+            <h3 class="footer-heading">Top Corridors</h3>
+            <ul class="footer-list">
+              <li><button type="button" class="footer-route-btn" data-quick-from="New York" data-quick-to="Boston">New York to Boston</button></li>
+              <li><button type="button" class="footer-route-btn" data-quick-from="San Francisco" data-quick-to="Los Angeles">San Francisco to Los Angeles</button></li>
+              <li><button type="button" class="footer-route-btn" data-quick-from="Seattle" data-quick-to="Portland">Seattle to Portland</button></li>
+              <li><button type="button" class="footer-route-btn" data-quick-from="Chicago" data-quick-to="Detroit">Chicago to Detroit</button></li>
+            </ul>
+          </div>
+
+          <div class="footer-links-col">
+            <h3 class="footer-heading">Contact &amp; Support</h3>
+            <ul class="footer-list footer-contact-list">
+              <li>support@busgo-travel.demo</li>
+              <li class="tabular-nums">+1 (800) 555-0194</li>
+              <li>420 Transit Plaza, Suite 800, Boston, MA</li>
+              <li>24/7 Rider Assistance Desk</li>
+            </ul>
+          </div>
+        </div>
+        <div class="container footer-bottom">
+          <p>&copy; 2026 BusGo Smart Bus Booking Platform. Demonstration application with simulated checkout.</p>
+          <p>All bookings and fleet edits are saved locally in your browser.</p>
+        </div>
+      </footer>
+    </div>
+
+    <!-- ===================== REUSABLE MODAL CONTAINER ===================== -->
+    <div class="modal-overlay" id="modal-overlay" hidden>
+      <div class="modal-backdrop" id="modal-backdrop"></div>
+      <div class="modal-dialog" id="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-header">
+          <h2 class="modal-title" id="modal-title">Modal Title</h2>
+          <button type="button" class="icon-btn" id="modal-close-btn" aria-label="Close dialog">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+        <div class="modal-body" id="modal-body"></div>
+      </div>
+    </div>
+
+    <!-- ===================== DEDICATED PRINTABLE TICKET AREA ===================== -->
+    <div id="print-ticket-root" aria-hidden="true"></div>
+
+    <!-- ===================== TOAST NOTIFICATIONS ===================== -->
+    <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+    <script type="module" src="/script.js"></script>
+  </body>
+</html>
